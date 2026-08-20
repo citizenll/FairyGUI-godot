@@ -1,3 +1,5 @@
+
+
 # FairyGUI Godot
 
 FairyGUI Godot 是面向 Godot 4 的纯 GDScript FairyGUI 运行时与编辑器插件。它可以直接读取 FairyGUI Editor 导出的 `.fui` 包，在 Godot 编辑器中预览组件，并在运行时保持 FairyGUI 的包、组件、控制器、关系、Gear、Transition 和事件模型。
@@ -82,7 +84,7 @@ FairyGUI Godot 是面向 Godot 4 的纯 GDScript FairyGUI 运行时与编辑器�
 
 `FGUITarget` 保存 package/component ID 和 FUI child ID 链，不保存临时 Godot `NodePath`。FUI 重新导入或预览重建后会自动重新定位并应用材质。直接添加到 `FGUITarget` 下的 Godot 节点仍由场景持有，默认在渲染层级中作为对应 FUI 对象的真实子节点，因此会保持目标的绘制顺序、祖先裁剪、变换和可见性，同时场景树父子关系和 `$N1Target/Particles` 路径保持不变。
 
-`attachment_mode` 可切换为 `Overlay`，恢复到完整 FUI 视图上方的覆盖层行为；`attachment_behind_target` 可让附件绘制在目标本身后面。插件只调整 `FGUITarget` 的 CanvasItem 渲染父级，不会重挂或复制用户节点。
+`attachment_mode` 可切换为 `Overlay`，恢复到完整 FUI 视图上方的覆盖层行为；`attachment_behind_target` 仅在层级模式下可让附件绘制在目标本身后面。插件只调整 `FGUITarget` 的 CanvasItem 渲染父级，不会重挂或复制用户节点。
 
 该功能不会展开或接管 FairyGUI 节点树，也不会改变 Controller、Gear、Relation、Transition、列表和事件行为。虚拟列表单元等回收对象不能作为持久暴露目标。完整约束见 [节点暴露桥接规范](docs/TARGET_BRIDGE_SPEC.md)。
 
